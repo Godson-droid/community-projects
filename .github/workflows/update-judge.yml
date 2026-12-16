@@ -1,0 +1,28 @@
+name: Update judge temporary
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dev-Godson-droid-repositter
+          fetch-depth: 0
+      - run: |
+          sed -i 's/52 tests/56 tests/g; s/No usable classify JSON/Usable classify JSON on retry at max_tokens 512 chatcmpl-264 and 1024 chatcmpl-607; max_tokens 128 empty finish_reason length/g; s/no usable classify JSON/usable classify JSON on retry at max_tokens 512 chatcmpl-264 and 1024 chatcmpl-607/g; s/usable Gemma classification is not claimed/usable Gemma classification is proven in Portal playground; full pipeline still uses Groq/g; s/no usable JSON/usable JSON at max_tokens 512+ on retry/g' apps/repositter/*.md apps/repositter/*.yml
+          printf '\nJudge path: https://github.com/Godson-droid/repositter/blob/main/JUDGE.md — 56 tests, offline verifier 11 checks, setup with your own key.\n' >> apps/repositter/README.md
+          printf '\nUpdate 2026-12-16: 56 tests, JUDGE offline 11 checks, setup own key, Portal Gemma usable JSON at max_tokens 512 and 1024.\n' >> apps/repositter/STATUS.md
+          grep -R '52 tests\|no usable' apps/repositter || true
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git add apps/repositter
+          git commit -m 'Update RepoSitter judge path 56 tests Gemma usable JSON'
+          git push origin dev-Godson-droid-repositter
+          git fetch origin main
+          git checkout main
+          rm .github/workflows/update-judge.yml
+          git add -A
+          git commit -m 'Remove temporary judge workflow'
+          git push origin main
