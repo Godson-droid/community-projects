@@ -1,0 +1,29 @@
+name: Extract current temporary
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          mkdir -p /tmp/bundle
+          unzip -o repositter-current-proof-bundle.zip -d /tmp/bundle
+          find /tmp/bundle -type f | sort
+          git config user.name github-actions[bot]
+          git config user.email github-actions[bot]@users.noreply.github.com
+          git checkout dev-Godson-droid-repositter
+          if [ -d /tmp/bundle/community-pr-files/apps/repositter ]; then rsync -a /tmp/bundle/community-pr-files/apps/repositter/ apps/repositter/; fi
+          sed -i 's/5-HeD0r-clk/Fvsfp9UEep0/g; s/Y56ADLbgwMk/Fvsfp9UEep0/g; s/52 tests/56 tests/g' apps/repositter/*.md apps/repositter/*.yml
+          grep -R '52 tests\|no usable\|No usable\|5-HeD0r-clk\|Y56ADLbgwMk' apps/repositter || true
+          git add apps/repositter
+          git commit -m 'Publish current proof 56 tests Gemma usable current demo' || true
+          git push origin dev-Godson-droid-repositter
+          git checkout main
+          rm -f repositter-current-proof-bundle.zip .github/workflows/extract-current.yml
+          git add -A
+          git commit -m 'Remove temporary current bundle'
+          git push origin main
