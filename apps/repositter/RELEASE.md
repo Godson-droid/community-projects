@@ -7,7 +7,7 @@ RepoSitter, Cortensor Hackathon #5 entry, updated Dec 19, 2026.
 3. Pages dashboard: https://godson-droid.github.io/repositter/
 4. Hosted demo video: https://youtu.be/sZb9w1C5e04
 5. DoraHacks BUIDL 51339: https://dorahacks.io/build/51339
-6. Community PR 224: https://github.com/cortensor/community-projects/pull/224
+6. Community PR: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
 7. SDK: `openminion==0.1.27`
 8. Tests: 646 collected tests passing
 9. Verifier: offline evidence verifier 28/28
