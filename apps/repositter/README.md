@@ -7,7 +7,7 @@ RepoSitter is a GitHub issue and pull request triage agent built on the OpenMini
 3. Pages dashboard: https://godson-droid.github.io/repositter/
 4. Demo video, 1:41: https://youtu.be/sZb9w1C5e04
 5. DoraHacks BUIDL 51339: https://dorahacks.io/build/51339
-6. Community PR 224: https://github.com/cortensor/community-projects/pull/224
+6. Community PR: https://github.com/CryptoNodeID/cortensor-community-projects/pull/2 (replacement for the original PR 224, which disappeared after the repository move)
 
 ## Closure state
 
